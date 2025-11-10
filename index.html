@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abegail's ePortfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f9fafb;
+        }
+        .gradient-bg {
+            background-image: url('images/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.85) 0%, rgba(5, 150, 105, 0.85) 100%);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+        .gradient-bg > * {
+            position: relative;
+            z-index: 1;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 50%;
+            background-color: #10b981;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .name-animation {
+            animation: fadeInUp 1s ease-out;
+        }
+        .name-animation span {
+            display: inline-block;
+            animation: wave 1.5s ease-in-out infinite;
+        }
+        .name-animation span:nth-child(1) { animation-delay: 0s; }
+        .name-animation span:nth-child(2) { animation-delay: 0.1s; }
+        .name-animation span:nth-child(3) { animation-delay: 0.2s; }
+        .name-animation span:nth-child(4) { animation-delay: 0.3s; }
+        .name-animation span:nth-child(5) { animation-delay: 0.4s; }
+        .name-animation span:nth-child(6) { animation-delay: 0.5s; }
+        .name-animation span:nth-child(7) { animation-delay: 0.6s; }
+        .name-animation span:nth-child(8) { animation-delay: 0.7s; }
+        .name-animation span:nth-child(9) { animation-delay: 0.8s; }
+        .name-animation span:nth-child(10) { animation-delay: 0.9s; }
+        .name-animation span:nth-child(11) { animation-delay: 1s; }
+        .name-animation span:nth-child(12) { animation-delay: 1.1s; }
+        .name-animation span:nth-child(13) { animation-delay: 1.2s; }
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+        @media (max-width: 768px) {
+            .nav-link:after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Top Navigation -->
+    <nav class="fixed top-0 left-0 right-0 nav-glass shadow-lg z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+                        Abegail's ePortfolio
+                    </span>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#dashboard" class="nav-link text-gray-700 hover:text-green-600 font-medium">Dashboard</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-green-600 font-medium">About Me</a>
+                    <a href="#documentation" class="nav-link text-gray-700 hover:text-green-600 font-medium">Documentation</a>
+                    <a href="mailto:tabonabegail74@gmail.com" class="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all duration-300">
+                        Contact
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path id="closeIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="flex flex-col space-y-4 pt-4 pb-2">
+                    <a href="#dashboard" class="nav-link text-gray-700 hover:text-green-600 font-medium py-2 px-4 rounded-lg hover:bg-green-50 transition-colors">Dashboard</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-green-600 font-medium py-2 px-4 rounded-lg hover:bg-green-50 transition-colors">About Me</a>
+                    <a href="#documentation" class="nav-link text-gray-700 hover:text-green-600 font-medium py-2 px-4 rounded-lg hover:bg-green-50 transition-colors">Documentation</a>
+                    <a href="mailto:tabonabegail74@gmail.com" class="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all duration-300 text-center">
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20">
+            <!-- Hero/Dashboard Section -->
+            <section id="dashboard" class="min-h-screen gradient-bg flex items-center">
+                <div class="container mx-auto px-6 py-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="text-white">
+                            <h1 class="text-6xl font-bold mb-4 leading-tight">
+                                Hello, I'm<br>
+                                <span class="text-yellow-300 name-animation">
+                                    <span>A</span><span>b</span><span>e</span><span>g</span><span>a</span><span>i</span><span>l</span>
+                                    <span>&nbsp;</span>
+                                    <span>T</span><span>a</span><span>b</span><span>o</span><span>n</span>
+                                </span>
+                            </h1>
+                            <p class="text-2xl mb-6 text-purple-100">Education Student & Future Educator</p>
+                            <p class="text-lg text-purple-100 mb-8 leading-relaxed">
+                                Passionate about making a difference in students' lives through innovative teaching methods and inclusive education.
+                            </p>
+                            <div class="flex space-x-4">
+                                <a href="#about" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:shadow-xl transition-all duration-300">
+                                    Learn More
+                                </a>
+                                <a href="#documentation" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-all duration-300">
+                                    View Work
+                                </a>
+                            </div>
+                            <div class="flex space-x-6 mt-8">
+                                <a href="https://www.facebook.com/abegail.hinlong.tabon" target="_blank" class="text-white hover:text-yellow-300 transition-colors">
+                                    <i class="fab fa-facebook text-2xl"></i>
+                                </a>
+                                <a href="https://www.instagram.com/ajie_gail?igsh=MnA2em05ZGczZ2Vy" target="_blank" class="text-white hover:text-yellow-300 transition-colors">
+                                    <i class="fab fa-instagram text-2xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="relative float-animation">
+                                <div class="w-80 h-80 bg-white bg-opacity-20 backdrop-blur-lg rounded-3xl p-8 shadow-2xl">
+                                    <div class="w-full h-full rounded-2xl overflow-hidden">
+                                        <img src="images/dash_image/Gemini_Generated_Image_k39vfpk39vfpk39v.png" alt="Profile" class="w-full h-full object-cover">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Me Section -->
+            <section id="about" class="min-h-screen py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-5xl font-bold text-gray-800 mb-4">About Me</h2>
+                        <div class="w-24 h-1 bg-gradient-to-r from-green-600 to-emerald-600 mx-auto"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Profile Card -->
+                        <div class="lg:col-span-1">
+                            <div class="glass-card rounded-3xl shadow-xl p-8 text-center card-hover sticky top-24">
+                                <div class="w-40 h-40 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mx-auto mb-6 flex items-center justify-center shadow-lg">
+                                    <i class="fas fa-user text-white text-6xl"></i>
+                                </div>
+                                <h2 class="text-3xl font-bold text-gray-800 mb-2">Abegail Tabon</h2>
+                                <p class="text-green-600 font-semibold mb-6">Education Student</p>
+                                
+                                <div class="space-y-4 mb-6">
+                                    <div class="flex items-center text-gray-700 bg-white rounded-lg p-3">
+                                        <i class="fas fa-envelope text-green-600 w-6 mr-3"></i>
+                                        <span class="text-sm">tabonabegail74@gmail.com</span>
+                                    </div>
+                                    <div class="flex items-center text-gray-700 bg-white rounded-lg p-3">
+                                        <i class="fas fa-phone text-green-600 w-6 mr-3"></i>
+                                        <span class="text-sm">09928609548</span>
+                                    </div>
+                                    <div class="flex items-center text-gray-700 bg-white rounded-lg p-3">
+                                        <i class="fas fa-map-marker-alt text-green-600 w-6 mr-3"></i>
+                                        <span class="text-sm">Rizal, Daram, Samar</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-center space-x-3">
+                                    <a href="https://www.facebook.com/abegail.hinlong.tabon" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center hover:bg-green-600 hover:text-white transition-all shadow-md">
+                                        <i class="fab fa-facebook"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/ajie_gail?igsh=MnA2em05ZGczZ2Vy" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center hover:bg-green-600 hover:text-white transition-all shadow-md">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Details Card -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="glass-card rounded-3xl shadow-xl p-8 card-hover">
+                                <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-info-circle text-white"></i>
+                                    </div>
+                                    Biography
+                                </h2>
+                                <p class="text-gray-700 leading-relaxed text-lg mb-4">
+                                    My name is Abegail Tabon, but most people call me Abby. I was born on August 9, 2003. I am currently a 4th-year student taking up a Bachelor of Elementary Education.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-lg mb-4">
+                                    Ever since I was young, I have always dreamed of becoming a future educator. Teaching has always inspired me because it allows me to guide and help students learn and grow. I believe that being a teacher is not just a profession but also a calling to make a difference in the lives of others.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-lg mb-4">
+                                    During my free time, I love playing volleyball, which helps me stay active and build teamwork. I also enjoy spending time with my friends and family, who always support me in everything I do.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed text-lg">
+                                    I consider myself a hardworking and passionate person who strives to do her best in every task. My goal in life is to become a dedicated teacher who inspires students to love learning and believe in themselves.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="glass-card rounded-3xl shadow-xl p-8 card-hover">
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fas fa-lightbulb text-white"></i>
+                                        </div>
+                                        Philosophy
+                                    </h2>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                                <i class="fas fa-check text-white text-xs"></i>
+                                            </div>
+                                            <span class="text-gray-700">Student-centered learning approaches</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                                <i class="fas fa-check text-white text-xs"></i>
+                                            </div>
+                                            <span class="text-gray-700">Inclusive and differentiated instruction</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                                <i class="fas fa-check text-white text-xs"></i>
+                                            </div>
+                                            <span class="text-gray-700">Critical thinking & creativity</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                                <i class="fas fa-check text-white text-xs"></i>
+                                            </div>
+                                            <span class="text-gray-700">Strong student relationships</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="glass-card rounded-3xl shadow-xl p-8 card-hover">
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                                            <i class="fas fa-graduation-cap text-white"></i>
+                                        </div>
+                                        Education
+                                    </h2>
+                                    <div class="space-y-6">
+                                        <div class="relative pl-6 border-l-2 border-green-300">
+                                            <div class="absolute -left-2 top-0 w-4 h-4 bg-green-600 rounded-full"></div>
+                                            <p class="font-bold text-gray-800 mb-1">Bachelor of Elementary Education</p>
+                                            <p class="text-sm text-gray-600 mb-1">Samar College</p>
+                                            <p class="text-xs text-green-600 font-semibold">2022 - Present</p>
+                                        </div>
+                                        <div class="relative pl-6 border-l-2 border-green-300">
+                                            <div class="absolute -left-2 top-0 w-4 h-4 bg-green-600 rounded-full"></div>
+                                            <p class="font-bold text-gray-800 mb-1">Teaching Internship</p>
+                                            <p class="text-sm text-gray-600 mb-1">Samar College</p>
+                                            <p class="text-xs text-green-600 font-semibold">2024 - Present</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-card rounded-3xl shadow-xl p-8 card-hover">
+                                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                                    <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-cog text-white"></i>
+                                    </div>
+                                    Skills & Competencies
+                                </h2>
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-gray-700 font-semibold">Classroom Management</span>
+                                            <span class="text-green-600 font-bold">90%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-gray-700 font-semibold">Lesson Planning</span>
+                                            <span class="text-green-600 font-bold">85%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="bg-gradient-to-r from-green-400 to-emerald-600 h-3 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-gray-700 font-semibold">Student Engagement</span>
+                                            <span class="text-green-600 font-bold">95%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="bg-gradient-to-r from-green-500 to-emerald-700 h-3 rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-gray-700 font-semibold">Technology Integration</span>
+                                            <span class="text-green-600 font-bold">80%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="bg-gradient-to-r from-green-400 to-teal-500 h-3 rounded-full" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </section>
+
+            <!-- Teaching Documentation Section -->
+            <section id="documentation" class="min-h-screen py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-5xl font-bold text-gray-800 mb-4">Teaching Documentation</h2>
+                        <p class="text-xl text-gray-600 mb-4">A collection of my teaching experiences and lesson implementations</p>
+                        <div class="w-24 h-1 bg-gradient-to-r from-green-600 to-emerald-600 mx-auto"></div>
+                    </div>
+
+                    <!-- Documentation Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Filipino Card -->
+                        <div class="glass-card rounded-3xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openGallery('filipino')">
+                            <div class="h-56 relative overflow-hidden">
+                                <img src="images/filipino/IMG_20251002_085301.jpg" alt="Filipino" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6">
+                                <span class="bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full">Filipino</span>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-3 mb-3">Filipino 5 Documentation</h3>
+                                <div class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    <p id="filipino-preview">
+                                        During my classroom observation in Filipino 5, I witnessed how the teacher effectively applied various teaching strategies to promote active learning...
+                                        <button onclick="event.stopPropagation(); toggleText('filipino')" class="text-green-600 font-semibold hover:underline ml-1">Read more</button>
+                                    </p>
+                                    <p id="filipino-full" class="hidden">
+                                        During my classroom observation in Filipino 5, I witnessed how the teacher effectively applied various teaching strategies to promote active learning. The teacher engaged the students by asking thought-provoking questions related to the lesson, encouraging them to raise their hands and share their answers. The classroom atmosphere was lively and interactive, showing that the students were motivated to participate and express their ideas confidently. The teacher guided the discussion well and provided feedback to help students understand the lesson better.
+                                        <button onclick="event.stopPropagation(); toggleText('filipino')" class="text-green-600 font-semibold hover:underline ml-1">Read less</button>
+                                    </p>
+                                </div>
+                                <div class="flex items-center text-sm text-green-600 font-semibold">
+                                    <i class="fas fa-images mr-2"></i>
+                                    <span>4 Photos</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mathematics Card -->
+                        <div class="glass-card rounded-3xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openGallery('mathematics')">
+                            <div class="h-56 relative overflow-hidden">
+                                <img src="images/Mathematics/IMG_20251002_083545.jpg" alt="Mathematics" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Mathematics</span>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-3 mb-3">Mathematics 5 Documentation</h3>
+                                <div class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    <p id="mathematics-preview">
+                                        In this Mathematics 5 class, I observed how the teacher made learning both engaging and meaningful. The lesson began with a fun and interactive questioning activity...
+                                        <button onclick="event.stopPropagation(); toggleText('mathematics')" class="text-green-600 font-semibold hover:underline ml-1">Read more</button>
+                                    </p>
+                                    <p id="mathematics-full" class="hidden">
+                                        In this Mathematics 5 class, I observed how the teacher made learning both engaging and meaningful. The lesson began with a fun and interactive questioning activity where students were encouraged to think critically and share their answers. What made it even more interesting was the teacher's creative twist students would smile if their answer was correct and make a sad face if it was wrong.
+                                        <br><br>
+                                        This simple yet playful approach made the discussion more enjoyable and lighthearted. It was heartwarming to see how eager the students were to participate; many of them raised their hands excitedly, showing confidence and enthusiasm. The teacher patiently guided them throughout the lesson, ensuring that everyone understood the topic before moving forward.
+                                        <button onclick="event.stopPropagation(); toggleText('mathematics')" class="text-green-600 font-semibold hover:underline ml-1">Read less</button>
+                                    </p>
+                                </div>
+                                <div class="flex items-center text-sm text-green-600 font-semibold">
+                                    <i class="fas fa-images mr-2"></i>
+                                    <span>4 Photos</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GMRC Card -->
+                        <div class="glass-card rounded-3xl shadow-lg overflow-hidden card-hover cursor-pointer" onclick="openGallery('gmrc')">
+                            <div class="h-56 relative overflow-hidden">
+                                <img src="images/GMRC/IMG_20251002_083548.jpg" alt="GMRC" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6">
+                                <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">GMRC</span>
+                                <h3 class="text-2xl font-bold text-gray-800 mt-3 mb-3">GMRC Documentation</h3>
+                                <div class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                    <p id="gmrc-preview">
+                                        In this GMRC class, the teacher organized an engaging and interactive activity by dividing the students into two groups. Each group was tasked to present a short role play...
+                                        <button onclick="event.stopPropagation(); toggleText('gmrc')" class="text-green-600 font-semibold hover:underline ml-1">Read more</button>
+                                    </p>
+                                    <p id="gmrc-full" class="hidden">
+                                        In this GMRC class, the teacher organized an engaging and interactive activity by dividing the students into two groups. Each group was tasked to present a short role play that reflected their understanding of the topic how to be a good child not only at home but also wherever they go. The students eagerly prepared their skits, showing creativity and teamwork as they acted out different real-life situations that demonstrated kindness, respect, and responsibility.
+                                        <br><br>
+                                        As the role plays began, the classroom was filled with excitement and laughter. The students confidently delivered their lines, while their classmates attentively watched and appreciated each group's performance. The teacher guided and supported them throughout the activity, encouraging everyone to participate and share their thoughts after each presentation. It was inspiring to see how the students expressed the values they learned through actions, not just words. The activity clearly helped them connect moral lessons to their everyday experiences, making the learning process more meaningful and enjoyable.
+                                        <button onclick="event.stopPropagation(); toggleText('gmrc')" class="text-green-600 font-semibold hover:underline ml-1">Read less</button>
+                                    </p>
+                                </div>
+                                <div class="flex items-center text-sm text-green-600 font-semibold">
+                                    <i class="fas fa-images mr-2"></i>
+                                    <span>4 Photos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Gallery Modal -->
+                    <div id="galleryModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center p-4">
+                        <div class="relative w-full max-w-6xl">
+                            <button onclick="closeGallery()" class="absolute top-4 right-4 text-white text-4xl font-bold hover:text-green-400 transition z-10">
+                                &times;
+                            </button>
+                            <div class="bg-white rounded-3xl p-6 max-h-[90vh] overflow-y-auto">
+                                <h2 id="galleryTitle" class="text-3xl font-bold text-gray-800 mb-6"></h2>
+                                <div id="galleryImages" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <!-- Images will be inserted here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>                    <!-- Additional Documentation Details -->
+                    <div class="mt-8 glass-card rounded-3xl shadow-xl p-8 card-hover">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mr-3">
+                                <i class="fas fa-chart-line text-white text-xl"></i>
+                            </div>
+                            Reflection & Growth
+                        </h2>
+                        <p class="text-gray-700 leading-relaxed text-lg mb-4">
+                            Throughout my teaching journey, I've documented my experiences to reflect on my growth as an educator. 
+                            Each lesson has taught me valuable insights about student engagement, differentiation, and the importance 
+                            of creating a supportive learning environment.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed text-lg">
+                            I continuously adapt my teaching strategies based on student feedback and assessment results. This portfolio 
+                            represents not just my accomplishments, but also my commitment to lifelong learning and professional development 
+                            in the field of education.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="mb-4">
+                            <span class="text-2xl font-bold">Abegail's ePortfolio</span>
+                        </div>
+                        <p class="text-gray-400">Building the future of education, one student at a time.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#dashboard" class="text-gray-400 hover:text-green-400 transition">Dashboard</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-green-400 transition">About Me</a></li>
+                            <li><a href="#documentation" class="text-gray-400 hover:text-green-400 transition">Documentation</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Connect With Me</h3>
+                        <div class="flex space-x-3">
+                            <a href="https://www.facebook.com/abegail.hinlong.tabon" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://www.instagram.com/ajie_gail?igsh=MnA2em05ZGczZ2Vy" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                    <p>&copy; 2025 Abegail's ePortfolio. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Toggle Read More/Less
+        function toggleText(subject) {
+            const preview = document.getElementById(subject + '-preview');
+            const full = document.getElementById(subject + '-full');
+            
+            if (preview.classList.contains('hidden')) {
+                preview.classList.remove('hidden');
+                full.classList.add('hidden');
+            } else {
+                preview.classList.add('hidden');
+                full.classList.remove('hidden');
+            }
+        }
+
+        // Gallery data
+        const galleries = {
+            filipino: {
+                title: 'Filipino Documentation',
+                images: [
+                    'images/filipino/IMG_20251002_085301.jpg',
+                    'images/filipino/IMG_20251002_085355.jpg',
+                    'images/filipino/IMG_20251002_085420.jpg',
+                    'images/filipino/IMG_20251006_082340.jpg'
+                ]
+            },
+            mathematics: {
+                title: 'Mathematics Documentation',
+                images: [
+                    'images/Mathematics/IMG_20251002_083545.jpg',
+                    'images/Mathematics/IMG_20251008_093955.jpg',
+                    'images/Mathematics/IMG_20251008_094001.jpg',
+                    'images/Mathematics/IMG_20251008_094645.jpg'
+                ]
+            },
+            gmrc: {
+                title: 'GMRC Documentation',
+                images: [
+                    'images/GMRC/IMG_20251002_083548.jpg',
+                    'images/GMRC/IMG_20251002_103141.jpg',
+                    'images/GMRC/IMG_20251006_084306.jpg',
+                    'images/GMRC/IMG_20251009_080253.jpg'
+                ]
+            }
+        };
+
+        function openGallery(subject) {
+            const modal = document.getElementById('galleryModal');
+            const title = document.getElementById('galleryTitle');
+            const imagesContainer = document.getElementById('galleryImages');
+            
+            const gallery = galleries[subject];
+            
+            title.textContent = gallery.title;
+            imagesContainer.innerHTML = '';
+            
+            gallery.images.forEach(imagePath => {
+                const imgDiv = document.createElement('div');
+                imgDiv.className = 'relative group cursor-pointer overflow-hidden rounded-xl';
+                imgDiv.innerHTML = `
+                    <img src="${imagePath}" alt="${gallery.title}" 
+                         class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                         onclick="openImageFullscreen('${imagePath}')">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                `;
+                imagesContainer.appendChild(imgDiv);
+            });
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            const modal = document.getElementById('galleryModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openImageFullscreen(imagePath) {
+            window.open(imagePath, '_blank');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('galleryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeGallery();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeGallery();
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
